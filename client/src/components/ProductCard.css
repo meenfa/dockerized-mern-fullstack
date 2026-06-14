@@ -1,0 +1,173 @@
+.product-card {
+  background: #ffffff;
+  border-radius: 0;
+  padding: 20px;
+  border: 2px solid #000000;
+  transition: all 0.2s ease;
+}
+
+.product-card:hover {
+  background: #f5f5f5;
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  gap: 15px;
+}
+
+.product-name {
+  margin: 0;
+  color: #000000;
+  font-size: 18px;
+  font-weight: 700;
+  flex-grow: 1;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  background: #f5f5f5;
+  padding: 8px 12px;
+  border: 1px solid #000000;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.product-meta small {
+  color: #666666;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.product-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-edit,
+.btn-delete,
+.btn-save,
+.btn-cancel {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.btn-edit {
+  background: #000000;
+  color: white;
+}
+
+.btn-edit:hover:not(:disabled) {
+  background: #333333;
+}
+
+.btn-delete {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: #000000;
+  color: white;
+}
+
+.btn-save {
+  background: #000000;
+  color: white;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: #333333;
+}
+
+.btn-cancel {
+  background: #f5f5f5;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: #000000;
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.edit-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edit-mode .form-group {
+  margin: 0;
+}
+
+.edit-mode label {
+  display: block;
+  margin-bottom: 6px;
+  color: #000000;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.edit-mode input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #000000;
+}
+
+.edit-mode input::placeholder {
+  color: #999999;
+}
+
+.edit-mode input:focus {
+  outline: none;
+  border-color: #000000;
+  box-shadow: inset 0 0 0 2px #f5f5f5;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.error-text {
+  color: #000000;
+  font-size: 12px;
+  background: #f5f5f5;
+  padding: 8px;
+  border-radius: 0;
+  border-left: 3px solid #000000;
+  font-weight: 500;
+}

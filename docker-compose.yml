@@ -1,0 +1,35 @@
+services:
+  server:
+    build:
+      context: ./server
+    # image name and container name
+    image: mern-server
+    container_name: mern-server
+    restart: always              # Auto-restart if it crashes
+    environment:
+      - PORT=${SERVER_PORT}
+      - MONGO_URI=${SERVER_URI} # Connects to your Atlas Cloud DB
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+  
+  client:
+    build:
+      context: ./client
+      args:
+        - VITE_APP_URL=${VITE_APP_URL}
+    # image name and container name
+    image: mern-client
+    container_name: mern-client
+    restart: always              #  Auto-restart if it crashes
+    ports:
+      - "${CLIENT_PORT}:${CLIENT_PORT}"
+    depends_on:
+      - server                   # Wait for server to start first
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+      - /app/dist 
+    
