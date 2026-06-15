@@ -99,9 +99,9 @@ function App() {
         </div>
       </main>
 
-      <footer className="app-footer">
+      {/* <footer className="app-footer">
         <p>MERN Stack - React + Express + MongoDB</p>
-      </footer>
+      </footer> */}
     </div>
   );
 }

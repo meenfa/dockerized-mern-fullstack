@@ -1,35 +1,77 @@
+# services:
+#   server:
+#     build:
+#       context: ./server
+#     # image name and container name
+#     image: mern-server-image
+#     container_name: mern-server
+#      # Auto-restart if it crashes
+#     restart: always             
+#     environment:
+#       - PORT=${SERVER_PORT}
+#       # Connects to your Atlas Cloud DB
+#       - MONGO_URI=${SERVER_URI} 
+#     ports:
+#       - "${SERVER_PORT}:${SERVER_PORT}"
+#     volumes:
+#       - ./server:/app
+#       - /app/node_modules
+  
+#   client:
+#     build:
+#       context: ./client
+#       args:
+#         - VITE_APP_URL=${VITE_APP_URL}
+#     # image name and container name
+#     image: mern-client-image
+#     container_name: mern-client
+#     #  Auto-restart if it crashes
+#     restart: always              
+#     ports:
+#       - "${CLIENT_PORT}:${CLIENT_PORT}"
+#     depends_on:
+#      # Wait for server to start first
+#       - server                  
+#     volumes:
+#       - ./client:/app
+#       - /app/node_modules
+#       - /app/dist 
+
 services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
   server:
     build:
       context: ./server
-    # image name and container name
-    image: mern-server
+     # image name and container name
+    image: mern-server-image
     container_name: mern-server
-    restart: always              # Auto-restart if it crashes
+        
+    restart: unless-stopped
     environment:
-      - PORT=${SERVER_PORT}
-      - MONGO_URI=${SERVER_URI} # Connects to your Atlas Cloud DB
-    ports:
-      - "${SERVER_PORT}:${SERVER_PORT}"
-    volumes:
-      - ./server:/app
-      - /app/node_modules
-  
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/dockermerndb
+    depends_on:
+      - mongo
+
   client:
     build:
       context: ./client
       args:
-        - VITE_APP_URL=${VITE_APP_URL}
+        VITE_API_URL: /api
     # image name and container name
-    image: mern-client
+    image: mern-client-image
     container_name: mern-client
-    restart: always              #  Auto-restart if it crashes
-    ports:
-      - "${CLIENT_PORT}:${CLIENT_PORT}"
+    restart: unless-stopped
     depends_on:
-      - server                   # Wait for server to start first
-    volumes:
-      - ./client:/app
-      - /app/node_modules
-      - /app/dist 
+      - server
+    ports:
+      - "80:80"
+
+volumes:
+  mongo-data:
     
