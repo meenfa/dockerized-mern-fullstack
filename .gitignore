@@ -13,3 +13,6 @@ docker-compose.override.yml
 
 dist/
 build/
+
+node_modules
+npm-debug.log
