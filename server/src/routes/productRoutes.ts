@@ -10,10 +10,10 @@ import {
 const router = Router();
 
 // CRUD Routes
-router.post('/products', createProduct);           // Create a product
-router.get('/products', getAllProducts);            // Get all products
-router.get('/products/:id', getProductById);       // Get a single product
-router.put('/products/:id', updateProduct);        // Update a product
-router.delete('/products/:id', deleteProduct);     // Delete a product
+router.post('/products', createProduct);           
+router.get('/products', getAllProducts);            
+router.get('/products/:id', getProductById);       
+router.put('/products/:id', updateProduct);       
+router.delete('/products/:id', deleteProduct);    
 
 export default router;
